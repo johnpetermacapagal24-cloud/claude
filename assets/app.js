@@ -742,9 +742,28 @@ const calmMotion = (() => { try { return matchMedia("(prefers-reduced-motion: re
     const t = document.getElementById(a.getAttribute("href").slice(1));
     if (!t || !stack.contains(t)) return;
     e.preventDefault();
-    let y = 0; for (let el = t; el; el = el.offsetParent) y += el.offsetTop;
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    scrollTo({ top: Math.max(0, y - pad), behavior: "smooth" });
-    history.replaceState(null, "", "#" + t.id);
+    scrollTo({ top: flowTop(t), behavior: "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);   /* no #hash, so a reload starts at the top */
   });
+  /* Where a target starts in the page flow. A pinned section reports where it is stuck,
+     so add up the heights of the sections before it instead. */
+  function flowTop(t){
+    const sec = secs.find(s => s.contains(t));
+    let y = stack.getBoundingClientRect().top + scrollY;
+    for (const s of secs) { if (s === sec) break; y += s.offsetHeight; }
+    if (sec && sec !== t) { let inner = 0; for (let el = t; el && el !== sec; el = el.offsetParent) inner += el.offsetTop; y += inner; }
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return Math.max(0, Math.round(y - pad));
+  }
+})();
+
+/* A reload starts at the top of the page, not where it was left or at an old #section. */
+(function topOnReload(){
+  try {
+    const nav = performance.getEntriesByType("navigation")[0];
+    if (!nav || nav.type !== "reload") return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    scrollTo(0, 0);
+  } catch(_) {}
 })();
