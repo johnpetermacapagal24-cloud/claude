@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Work with me · Social by Peter</title>
+<meta name="description" content="Book a free discovery call or send an enquiry to Social by Peter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Social<span>by</span>Peter</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#process">How I work</a>
+      <a href="about.html">About</a>
+      <a href="packages.html">Packages</a>
+      <div class="cur" data-currency-picker></div>
+      <a class="btn btn-primary btn-sm" href="contact.html" aria-current="page">Work with me</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Get started</span>
+      <h1 class="cta-head" style="margin-top:14px">Ready to get your socials <span class="mark">handled</span>?</h1>
+      <div class="contact">
+        <div class="contact-info">
+          <h3 style="font-size:1.6rem">Let's work together.</h3>
+          <p class="lede">Book a free discovery call, or fill in the form and I'll get back to you within one business day.</p>
+          <div><a class="btn btn-primary js-book" href="contact.html" target="_blank" rel="noopener">Book a free discovery call</a></div>
+          <div class="ci"><small>Email</small><div class="ci-row"><a id="c-email" href="#"></a><button class="copy" data-copy="email" type="button">Copy</button></div></div>
+          <div class="ci"><small>Hours</small><div class="ci-row"><span id="c-hours"></span></div></div>
+        </div>
+        <form id="enquiry" novalidate>
+          <div class="row2">
+            <label for="f-name">Your name<input type="text" id="f-name" autocomplete="name" required placeholder="Jane Smith"></label>
+            <label for="f-email">Email<input type="email" id="f-email" autocomplete="email" required placeholder="jane@yourbusiness.com"></label>
+          </div>
+          <div class="row2">
+            <label for="f-biz">Business name<input type="text" id="f-biz" placeholder="Smith &amp; Co. Bakery"></label>
+            <label for="f-site">Website or main social link<input type="url" id="f-site" placeholder="https://instagram.com/yourbrand"></label>
+          </div>
+          <label for="f-plan">Plan you're interested in<select id="f-plan" aria-describedby="plan-fx"></select><small class="fx-hint" id="plan-fx"></small></label>
+          <label for="f-msg">Tell me about your goals<textarea id="f-msg" placeholder="e.g. We post once a month at most and want a steady presence on Instagram and TikTok."></textarea></label>
+          <button class="btn btn-primary" type="submit">Send my enquiry</button>
+          <div class="form-out" id="form-out" hidden>
+            <strong>Almost done. Choose how to send it:</strong>
+            <span>Your details are already filled in. Just press Send in your email.</span>
+            <div class="acts">
+              <a class="btn btn-sm btn-primary" id="send-gmail" href="#" target="_blank" rel="noopener">Send with Gmail</a>
+              <a class="btn btn-sm" id="send-outlook" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
+              <a class="btn btn-sm" id="send-yahoo" href="#" target="_blank" rel="noopener">Yahoo Mail</a>
+              <a class="btn btn-sm" id="send-app" href="#">Other email app</a>
+            </div>
+            <span>Or copy the message and email it to <b class="js-email"></b>:</span>
+            <pre id="form-text"></pre>
+            <div class="acts"><button class="btn btn-sm" type="button" id="form-copy">Copy message</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span class="yr"></span> Social by Peter. Social media management &amp; virtual assistance.</span>
+    <nav class="fnav" aria-label="Footer">
+      <a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#process">How I work</a>
+      <a href="about.html">About</a><a href="packages.html">Packages</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

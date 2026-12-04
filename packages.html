@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Packages · Social by Peter</title>
+<meta name="description" content="Clear monthly plans and prices for social media management and VA support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Social<span>by</span>Peter</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#process">How I work</a>
+      <a href="about.html">About</a>
+      <a href="packages.html" aria-current="page">Packages</a>
+      <div class="cur" data-currency-picker></div>
+      <a class="btn btn-primary btn-sm" href="contact.html">Work with me</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Services &amp; packages</span>
+        <h1 class="page-title">Clear plans. Clear prices.</h1>
+        <p class="lede">Pick a package, add any extras, and send me your plan. Everything is billed monthly and confirmed on a quick call before we start.</p>
+      </div>
+      <div class="pk-bar">
+        <div class="seg" role="tablist" aria-label="Package type">
+          <button role="tab" id="tab-smm" aria-selected="true" data-tab="smm">Social media</button>
+          <button role="tab" id="tab-va" aria-selected="false" data-tab="va">Virtual assistant</button>
+        </div>
+        <p class="fx-note" id="fx-note" aria-live="polite"></p>
+      </div>
+      <div class="pk-grid" id="pk-grid" role="tabpanel"></div>
+      <div class="addons">
+        <div>
+          <div class="sec-head" style="margin-bottom:22px"><span class="eyebrow">Add-ons</span><h3>Extras for any plan</h3></div>
+          <div class="addon-list" id="addon-list"></div>
+        </div>
+        <aside class="summary" aria-live="polite">
+          <span class="eyebrow">Your plan</span>
+          <div class="sum-rows" id="sum-rows"></div>
+          <div class="sum-total"><span>Estimated total</span><b id="sum-total">$0</b></div>
+          <p class="sum-note" id="sum-note">Billed monthly. Final quote confirmed on our call.</p>
+          <a class="btn" href="contact.html" id="sum-send">Send me this plan</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+<section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Questions before you choose</h2></div>
+      <div class="faq">
+        <details open><summary>Do I need to create content myself?</summary><p>No. I create graphics, write captions and edit short videos. If you have photos or clips from your business, send them over and I'll turn them into posts. Real footage usually performs best.</p></details>
+        <details><summary>How do payments work?</summary><p>Plans are invoiced monthly in advance, in USD or GBP. One-off add-ons are added to your next invoice.</p></details>
+        <details><summary>Is there a minimum contract?</summary><p>No long-term contract. I recommend giving social media at least three months to build momentum, but you can cancel with 30 days' notice.</p></details>
+        <details><summary>Can I combine social media and VA hours?</summary><p>Yes. Choose one plan from each tab above and I'll send a combined quote.</p></details>
+        <details><summary>Do you run paid ads?</summary><p>I can manage boosted posts and simple Meta ad campaigns as an add-on. Ad spend is paid directly to the platform and is separate from my fee.</p></details>
+        <details><summary>Will I keep ownership of my accounts?</summary><p>Always. I work through business roles and shared access, so you never need to hand over your main passwords.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Ready to get your socials <span class="mark">handled</span>?</h2>
+        <p>Book a free discovery call, or send me a message and I&rsquo;ll reply within one business day.</p>
+      </div>
+      <a class="btn" href="contact.html">Work with me</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span class="yr"></span> Social by Peter. Social media management &amp; virtual assistance.</span>
+    <nav class="fnav" aria-label="Footer">
+      <a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#process">How I work</a>
+      <a href="about.html">About</a><a href="packages.html">Packages</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
