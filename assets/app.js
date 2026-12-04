@@ -22,7 +22,7 @@ const CONFIG = {
        slides: ["work/slide-1.jpg","work/slide-2.jpg", ...]     a carousel: arrows and dots in the tile, full size on click
      Leave image, video and embed empty and the tile keeps its "Sample" mock-up.
      poster = the still frame shown before a video plays. link = optional link to the live post.
-     placeholder:true just marks a tile as temporary ("Placeholder" badge). Swap the file for your own
+     placeholder:true hides a tile from the site until it is ready. Swap the file for your own
      work and delete that flag. Files live in the work/ folder next to this page.
      size: "tall" (Reels/TikTok/Stories), "wide" (before/after, carousels), "full" (full-width, e.g. calendars), "sq" (graphics) */
   work: [
@@ -102,7 +102,11 @@ const slideAt = {};   /* which slide each carousel tile is showing */
 function renderWork(){
   const grid = $("#work-grid"); if (!grid) return;
   const limit = +(grid.dataset.limit || 0);
+  /* a wide tile with no wide partner gets its caption beside it, so its row has no gap */
+  const wides = CONFIG.work.filter(w => !w.placeholder).slice(0, limit || undefined).filter(w => w.size === "wide");
+  const solo = wides.length % 2 ? wides[wides.length - 1] : null;
   grid.innerHTML = CONFIG.work.map((w, i) => {
+    if (w.placeholder) return "";   /* placeholder tiles stay hidden until real work replaces them */
     const kind = kindOf(w), alt = esc(w.type + ": " + w.title);
     let inner, chip = "";
     if (kind === "video") {
@@ -132,11 +136,11 @@ function renderWork(){
     const tag = (kind === "mock" && w.link) ? "a" : "div";
     const href = tag === "a" ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
     const post = (w.link && tag === "div") ? `<a class="work-link" href="${esc(w.link)}" target="_blank" rel="noopener">View the post ↗</a>` : "";
-    return `<${tag} class="work ${w.size}"${href}>
+    return `<${tag} class="work ${w.size}${w === solo ? " solo" : ""}"${href}>
       <div class="frame">${chip}${open}${inner}</div>
       <div class="work-cap"><b>${esc(w.title)}</b><small>${esc(w.type)}</small><span>${esc(w.note)}</span>${post}</div>
     </${tag}>`;
-  }).filter((_, n) => !limit || n < limit).join("");
+  }).filter(Boolean).filter((_, n) => !limit || n < limit).join("");
   playVisibleVideos();
 }
 
@@ -411,7 +415,7 @@ function buildMobileMenu(){
         `<button type="button" data-mcur="${code}" aria-pressed="false">${code} ${esc(c.symbol)}</button>`).join("")}</div></div>
     ${cta ? `<a class="btn btn-primary m-cta" href="${esc(cta.getAttribute("href"))}">${esc(cta.textContent)}</a>` : ""}`;
   nav.appendChild(panel);
-  const open = () => { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-label", "Close menu"); document.documentElement.classList.add("menu-open"); };
+  const open = () => { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-label", "Close menu"); document.documentElement.classList.add("menu-open"); panel.querySelector("a[href],button")?.focus(); };
   const close = focusBtn => { if (panel.hidden) return; panel.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Open menu"); document.documentElement.classList.remove("menu-open"); if (focusBtn) btn.focus(); };
   btn.addEventListener("click", () => panel.hidden ? open() : close(false));
   panel.addEventListener("click", e => {
@@ -419,7 +423,14 @@ function buildMobileMenu(){
     if (c) { setCurrency(c.dataset.mcur); return; }
     if (e.target.closest("a")) close(false);   /* e.g. "#work" on the same page */
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(true); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") close(true);
+    else if (e.key === "Tab" && !panel.hidden) {   /* keep keyboard focus inside the open menu */
+      const f = [btn, ...panel.querySelectorAll("a[href],button")], i = f.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === -1 || i === f.length - 1 ? 0 : i + 1);
+      e.preventDefault(); f[next].focus();
+    }
+  });
   document.addEventListener("click", e => { if (!panel.contains(e.target) && !btn.contains(e.target)) close(false); });
   window.addEventListener("resize", () => { if (innerWidth > 900) close(false); });
 }
