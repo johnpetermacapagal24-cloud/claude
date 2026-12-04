@@ -446,3 +446,7 @@ footer .fnav a:hover{color:var(--ink)}
 /* bigger tap targets on touch screens */
 @media (pointer:coarse){.slide-nav button{width:44px;height:44px}footer .fnav a{display:inline-flex;align-items:center;min-height:44px}}
 @media (min-width:901px){.work.wide.solo{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:end}.work.wide.solo .work-cap{padding-bottom:8px}}
+/* the same contour lines at the top of About and Packages, kept to the first screen */
+.has-lines{position:relative;isolation:isolate}
+.has-lines > .wrap{position:relative;z-index:1}
+.has-lines > .hero-lines{height:min(100%,900px);bottom:auto}
