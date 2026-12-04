@@ -32,7 +32,7 @@ const CONFIG = {
     { size:"tall", mock:"story",    type:"Stories",        title:"Weekly Q&A stories", note:"\"Ask me anything\" story with animated text", image:"", video:"work/weekly-qa-stories.mp4", poster:"work/weekly-qa-stories.jpg", embed:"", link:"" },
     { size:"wide", mock:"carousel", type:"Carousel",       title:"Educational carousel series", note:"5 slides. Use the arrows, or open it full size.",
       slides:["work/ph-slide-1.jpg","work/ph-slide-2.jpg","work/ph-slide-3.jpg","work/ph-slide-4.jpg","work/ph-slide-5.jpg"],
-      image:"", video:"", poster:"", embed:"", link:"", placeholder:true },
+      image:"", video:"", poster:"", embed:"", link:"" },
     { size:"wide", mock:"ba",       type:"Before & after", title:"Instagram grid refresh", note:"Consistent colours and layout", image:"work/grid-before-after.jpg", video:"", poster:"", embed:"", link:"" },
     { size:"full", mock:"cal",      type:"Content calendar", title:"Monthly content plan", note:"A month of scheduled posts across LinkedIn, Facebook and Instagram", image:"work/content-calendar.jpg", video:"", poster:"", embed:"", link:"" }
   ],

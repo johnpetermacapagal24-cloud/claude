@@ -127,9 +127,9 @@ section{padding-block:96px}
 .counter{font:500 .66rem var(--f-mono);color:#fff;background:rgba(20,33,61,.55);padding:4px 8px;border-radius:6px}
 .work-link{width:100%;color:var(--yellow);font-size:.85rem;font-weight:600;text-decoration:none}
 .work-link:hover{text-decoration:underline}
-.work-cap{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.work-cap{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .work-cap b{font-weight:600}
-.work-cap small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
+.work-cap small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lav);order:-1}
 .work-cap span{color:var(--on-navy-muted);font-size:.88rem;width:100%}
 a.work:hover .frame{outline:3px solid var(--yellow);outline-offset:3px}
 .chip{position:absolute;top:10px;left:10px;font:500 .66rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--surface);color:var(--ink);padding:3px 8px;border-radius:6px;z-index:2}
