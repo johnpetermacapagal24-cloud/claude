@@ -170,9 +170,8 @@ function stepSlide(i, dir){
 
 /* Full-size preview */
 let lbSlides = null, lbAt = 0;
-function openMedia(i, slide){
+function openMedia(i){
   const w = CONFIG.work[i]; if (!w) return;
-  if (Number.isInteger(slide)) slideAt[i] = slide;   /* the 3D gallery opens a carousel at the slide you clicked */
   const lb = $("#lb");
   lbSlides = null;
   let media;
@@ -769,9 +768,6 @@ const calmMotion = (() => { try { return matchMedia("(prefers-reduced-motion: re
   } catch(_) {}
 })();
 
-/* The 3D work gallery (assets/gallery.js) reads the same work list and opens the same preview. */
-window.SBP = { CONFIG, openMedia };
-
 /* About page: the last word of the headline types itself out, one word after another. */
 (function typewriter(){
   const tw = $(".tw"); if (!tw || calmMotion) return;
@@ -792,16 +788,3 @@ window.SBP = { CONFIG, openMedia };
   tick();
 })();
 
-/* Home hero: the projected calendar ticks off its posts one by one, then starts the week again. */
-(function holoWeek(){
-  const posts = [...document.querySelectorAll(".holo .hpost")]; if (!posts.length) return;
-  if (calmMotion) { posts.forEach(p => p.classList.add("done")); return; }
-  const order = [0, 2, 3, 4, 6, 8, 1, 5, 7, 9].filter(i => i < posts.length);
-  let at = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    if (at === order.length) { posts.forEach(p => p.classList.remove("done", "now")); at = 0; return; }
-    posts.forEach(p => p.classList.remove("now"));
-    const p = posts[order[at++]]; p.classList.add("now", "done");
-  }, 1300);
-})();
