@@ -26,20 +26,36 @@
   </div>
 </header>
 <main id="top">
-<section id="about" class="has-lines">
+<section id="about" class="ah has-lines" aria-labelledby="ah-h">
     <canvas class="hero-lines" aria-hidden="true"></canvas>
-    <div class="wrap about">
-      <div class="portrait" id="portrait"><span class="ini">P</span><span class="tag">Hi, I'm Peter</span></div>
-      <div class="about-copy">
+    <div class="ah-3d"></div>
+    <div class="ah-pass" aria-hidden="true">
+      <span class="ah-strap"></span>
+      <span class="ah-card"><small>Social by Peter</small><img src="about/peter-id.jpg" alt="" width="640" height="800"><b>Peter</b><em>Social media manager &amp; virtual assistant</em></span>
+    </div>
+    <div class="wrap">
+      <div class="ah-copy">
         <span class="eyebrow">About Social by Peter</span>
-        <h1 class="page-title">One person who looks after your socials <span class="mark">like they're my own</span>.</h1>
-        <p>I help small businesses in the UK and US show up online consistently, without the owner having to think about what to post. You work directly with me, from the first call to every monthly report.</p>
-        <p>My approach is simple: understand your business, plan content that fits it, and keep things running quietly in the background so you can focus on your customers.</p>
-        <div class="facts">
-          <div><small>Works with</small><b>UK &amp; US businesses</b></div>
-          <div><small>Hours</small><b>Your business day</b></div>
-          <div><small>Replies</small><b>Same business day</b></div>
+        <h1 id="ah-h" class="page-title ah-h"><span class="sr-only">One person who looks after your socials, content, inbox and calendar.</span><span aria-hidden="true">One person who looks after your <span class="tw" data-words="socials,content,inbox,calendar"><span class="tw-word">socials</span><span class="tw-cursor"></span></span>.</span></h1>
+        <p class="ah-text">Social media management and virtual assistance for UK and US businesses. You work directly with me, from the first call to every monthly report.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="contact.html">Work with me</a>
+          <a class="btn" href="index.html#work">View my work</a>
         </div>
+      </div>
+    </div>
+    <p class="ah-hint" aria-live="polite"></p>
+  </section>
+  <section class="alt about-more" aria-label="About Social by Peter">
+    <div class="wrap about-more-in">
+      <div class="about-copy">
+        <p class="about-lead">I help small businesses in the UK and US show up online consistently, without the owner having to think about what to post. You work directly with me, from the first call to every monthly report.</p>
+        <p>My approach is simple: understand your business, plan content that fits it, and keep things running quietly in the background so you can focus on your customers.</p>
+      </div>
+      <div class="facts">
+        <div><small>Works with</small><b>UK &amp; US businesses</b></div>
+        <div><small>Hours</small><b>Your business day</b></div>
+        <div><small>Replies</small><b>Same business day</b></div>
       </div>
     </div>
   </section>
@@ -61,9 +77,12 @@
       <a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#process">How I work</a>
       <a href="about.html">About</a><a href="packages.html">Packages</a><a href="contact.html">Contact</a>
     </nav>
+    <p class="credit">Projector scene from the Noor template and PIXO robot from the Pixo template, both on scrollhaus.ai. Icons: Hairline Icons (MIT). 3D: three.js (MIT).</p>
   </div>
 </footer>
 
 <script src="assets/app.js"></script>
+<script type="module" src="assets/badge.js"></script>
+<script type="module" src="assets/pixo.js"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+import{s as e}from"./runtime-chunk-RMDDSQDR-DTh-xpS2.js";import{Br as t,zr as n}from"./runtime-lHrTnYwx.js";t(`Hair`,(t,n,r)=>new e(t,n,r)),n(`hair`);
